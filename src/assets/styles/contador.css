@@ -1,0 +1,194 @@
+.contadorContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.contadorTitulo {
+  font-size: 32px;
+  font-weight: 600;
+  margin: 0 0 30px 0;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.contadorTitulo .emoji {
+  font-size: 36px;
+  animation: bounce 2s infinite;
+}
+
+.contadorTitulo .emoji:last-child {
+  animation-delay: 0.2s;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.contadorContent {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  width: 100%;
+}
+
+.contadorSubtitulo {
+  font-size: 18px;
+  color: #666;
+  margin: 0;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.contadorPrincipal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin: 30px 0;
+  padding: 30px;
+  background-color: #f8f8f8;
+  border-radius: 8px;
+  border: 2px solid #e0e0e0;
+}
+
+.contadorNumero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.contadorNumero .numero {
+  font-size: 72px;
+  font-weight: 700;
+  color: #000;
+  line-height: 1;
+}
+
+.contadorNumero .unidade {
+  font-size: 20px;
+  color: #999;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+.contadorSecundario {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 18px;
+  color: #666;
+}
+
+.contadorSecundario .tempo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.contadorSecundario .tempoNumero {
+  font-size: 28px;
+  font-weight: 600;
+  color: #000;
+  line-height: 1;
+  font-family: 'Courier New', monospace;
+}
+
+.contadorSecundario .tempoUnidade {
+  font-size: 12px;
+  color: #999;
+  font-weight: 400;
+}
+
+.contadorSecundario .separador {
+  color: #999;
+  margin: 0 2px;
+}
+
+.contadorMensagem {
+  font-size: 18px;
+  font-weight: 500;
+  color: #333;
+  margin: 20px 0 0 0;
+  padding: 20px;
+  background-color: #fff9e6;
+  border-left: 4px solid #ffd700;
+  border-radius: 4px;
+  line-height: 1.6;
+}
+
+.contadorDescricao {
+  font-size: 16px;
+  line-height: 25px;
+  color: #555;
+}
+
+.contadorDescricao p {
+  margin: 12px 0;
+}
+
+.contadorDescricao p:first-child {
+  font-weight: 500;
+  color: #333;
+}
+
+.contadorDescricao .pequeno {
+  font-size: 14px;
+  color: #999;
+  font-style: italic;
+  margin-top: 15px;
+}
+
+@media (min-width: 768px) {
+  .contadorTitulo {
+    font-size: 40px;
+    gap: 16px;
+  }
+
+  .contadorTitulo .emoji {
+    font-size: 44px;
+  }
+
+  .contadorNumero .numero {
+    font-size: 96px;
+  }
+
+  .contadorSubtitulo {
+    font-size: 20px;
+  }
+
+  .contadorPrincipal {
+    padding: 40px;
+    flex-direction: row;
+    justify-content: center;
+    gap: 40px;
+  }
+
+  .contadorSecundario {
+    gap: 4px;
+  }
+
+  .contadorSecundario .tempoNumero {
+    font-size: 32px;
+  }
+
+  .contadorMensagem {
+    font-size: 20px;
+    padding: 25px;
+  }
+}
