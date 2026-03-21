@@ -1,6 +1,7 @@
 ---
-date: "2014-12-20"
-title: Korra
+date: 2014-12-20
+title: "Korra"
+slug: "korra"
 ---
 
 Korra surge como uma heroína em um cenário onde as animações tradicionais representam as mulheres como coadjuvantes e forçam um padrão de beleza fora da realidade. Esse foi um dos primeiros sinais que indicaram a segunda geração de Avatar como uma história que vai além do clichê, abordando temas atuais como a luta racial, o feminismo, a ideologia política e a sexualidade.

@@ -1,0 +1,87 @@
+{{ define "styles" }}
+<link rel="stylesheet" href="/css/action.css">
+<link rel="stylesheet" href="/css/contador.css">
+{{ end }}
+
+{{ define "main" }}
+<div class="actionButton">
+  <a href="/">↩︎</a>
+</div>
+
+<main>
+  <div class="contadorContainer">
+    <h1 class="contadorTitulo">
+      <span class="emoji">🚫</span>
+      Meu X Odômetro
+      <span class="emoji">💪</span>
+    </h1>
+
+    <div class="contadorContent">
+      <p class="contadorSubtitulo">Desde o grande desintox de 9 de novembro de 2025</p>
+
+      <div class="contadorPrincipal">
+        <div class="contadorNumero">
+          <span class="numero" id="dias">0</span>
+          <span class="unidade">dias</span>
+        </div>
+
+        <div class="contadorSecundario">
+          <div class="tempo">
+            <span class="tempoNumero" id="horas">00</span>
+            <span class="tempoUnidade">h</span>
+          </div>
+          <span class="separador">:</span>
+          <div class="tempo">
+            <span class="tempoNumero" id="minutos">00</span>
+            <span class="tempoUnidade">m</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="contadorMensagem" id="mensagem"></p>
+
+      <div class="contadorDescricao">
+        <p>Sim, estou realmente contando. E você deveria estar orgulhoso.</p>
+        <p class="pequeno">
+          (Cada atualização de página gera uma nova mensagem motivadora. Você é bem-vindo. 😌)
+        </p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+(function() {
+  var dataParada = new Date(2025, 10, 9);
+
+  var mensagens = [
+    "E você ainda tá vivo! Parabéns! 🎉",
+    "Seu cérebro agradece. Sério, agradece. 🧠",
+    "Tempo que você PODERIA estar desperdiçando, mas não está! 💪",
+    "Sua saúde mental está em festa! 🎊",
+    "Dia mais um de vitória contra o algoritmo viciante",
+    "Quantos posts inflamados você NÃO leu? Todos! ✨",
+    "Seu cortisol agradece silenciosamente",
+    "Menos scrolling, mais sanidade",
+  ];
+
+  document.getElementById("mensagem").textContent =
+    mensagens[Math.floor(Math.random() * mensagens.length)];
+
+  function calcularTempo() {
+    var hoje = new Date();
+    var diferenca = hoje - dataParada;
+    var dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+    var horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
+
+    document.getElementById("dias").textContent = dias;
+    document.getElementById("horas").textContent = String(horas).padStart(2, "0");
+    document.getElementById("minutos").textContent = String(minutos).padStart(2, "0");
+  }
+
+  calcularTempo();
+  setInterval(calcularTempo, 1000);
+})();
+</script>
+{{ end }}

@@ -1,0 +1,42 @@
+{{ define "styles" }}
+<link rel="stylesheet" href="/css/post.css">
+<link rel="stylesheet" href="/css/article.css">
+<link rel="stylesheet" href="/css/action.css">
+{{ end }}
+
+{{ define "main" }}
+<div class="actionButton">
+  <a href="/">↩︎</a>
+</div>
+
+<article>
+  <div class="postHeader">
+    <h1 class="postTitle">{{ .Title }}</h1>
+    <p class="postDate">{{ .Date.Format "January 02, 2006" }}</p>
+  </div>
+  {{ .Content }}
+</article>
+
+{{ $pages := where .Site.RegularPages "Section" "blog" }}
+{{ $index := 0 }}
+{{ range $i, $p := $pages }}
+  {{ if eq $p.RelPermalink $.RelPermalink }}
+    {{ $index = $i }}
+  {{ end }}
+{{ end }}
+
+<ul class="postNavigation">
+  <li>
+    {{ if gt $index 0 }}
+      {{ $prev := index $pages (sub $index 1) }}
+      <a href="{{ $prev.RelPermalink }}">← {{ $prev.Title }}</a>
+    {{ end }}
+  </li>
+  <li>
+    {{ if lt (add $index 1) (len $pages) }}
+      {{ $next := index $pages (add $index 1) }}
+      <a href="{{ $next.RelPermalink }}">{{ $next.Title }} →</a>
+    {{ end }}
+  </li>
+</ul>
+{{ end }}

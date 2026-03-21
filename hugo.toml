@@ -1,0 +1,12 @@
+baseURL = "https://andrey.host/"
+languageCode = "pt-br"
+title = "Bloco de notas"
+
+[permalinks]
+  [permalinks.page]
+    blog = "/:slug/"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
