@@ -1,12 +1,26 @@
-// Galeria: alguns aviões de papel voam pela página. Cada um carrega uma foto.
-(() => {
+// Galeria: a página quase sempre fica vazia. Raramente, um avião de papel aparece voando,
+// e quem clicar nele vê uma foto. Quem decide se há avião, e qual foto ele leva, é o servidor
+// (functions/galeria/[[caminho]].js): a página só pergunta.
+(async () => {
   const ceu = document.getElementById('ceu');
   const dialogo = document.getElementById('foto');
   if (!ceu || !dialogo || !dialogo.showModal) return;
 
-  let fotos = JSON.parse(document.getElementById('fotos').textContent || '[]');
-  if (!fotos.length && ceu.dataset.exemplos) fotos = exemplos();
-  if (!fotos.length) return;
+  let foto = null;
+  try {
+    const sorte = await fetch('/galeria/sorte', { cache: 'no-store' });
+    if (sorte.status === 200) {
+      foto = await sorte.json();
+    } else if (ceu.dataset.local) {
+      // No servidor local (hugo server) não existe sorteio: sempre há um avião, para dar para testar.
+      const todas = await (await fetch('/galeria/fotos.json')).json();
+      foto = todas[Math.floor(Math.random() * todas.length)];
+    }
+  } catch {
+    foto = null;
+  }
+  if (!foto) return; // sem sorte desta vez: a página fica vazia
+  const fotos = [foto];
 
   // Os estilos de avião. O padrão vem de `aviao:` em content/galeria/_index.md;
   // para comparar sem mudar nada, abra /galeria/?aviao=linha, ?aviao=dobrado ou ?aviao=traco.
@@ -62,12 +76,6 @@
   const sorteio = (min, max) => min + Math.random() * (max - min);
   const limite = (v, min, max) => Math.max(min, Math.min(max, v));
 
-  // Embaralha as fotos para cada avião pegar uma diferente enquanto houver.
-  for (let i = fotos.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [fotos[i], fotos[j]] = [fotos[j], fotos[i]];
-  }
-
   // Os rastros ficam num SVG do tamanho da janela, atrás dos aviões.
   let rastros = null;
   if (estilo.rastro && !semMovimento) {
@@ -77,8 +85,7 @@
     ceu.appendChild(rastros);
   }
 
-  // De 2 a 5 aviões. Muito de vez em quando (2% das vezes), um só.
-  const quantos = Math.random() < 0.02 ? 1 : 2 + Math.floor(Math.random() * 4);
+  const quantos = fotos.length; // um avião, uma foto
   const avioes = [];
 
   for (let i = 0; i < quantos; i++) {
@@ -471,27 +478,5 @@
       '</g>' +
       '</svg>'
     );
-  }
-
-  // Fotos de exemplo, só para ver a página funcionando antes das fotos reais.
-  function exemplos() {
-    const formatos = [[1200, 800], [800, 1000], [1000, 1000], [1200, 675], [900, 1200]];
-    const cores = ['#cfd8dc', '#d7ccc8', '#c5cae9', '#c8e6c9', '#ffe0b2'];
-    return formatos.map(([w, h], i) => {
-      const svg =
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">` +
-        `<rect width="100%" height="100%" fill="${cores[i]}"/>` +
-        `<text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" ` +
-        `font-family="system-ui, sans-serif" font-size="56" fill="#444">exemplo ${i + 1}</text></svg>`;
-      return {
-        id: `exemplo-${i + 1}`,
-        src: `data:image/svg+xml,${encodeURIComponent(svg)}`,
-        w, h,
-        titulo: `Foto de exemplo ${i + 1}`,
-        alt: `Foto de exemplo ${i + 1}`,
-        data: '28.11.2026',
-        iso: '2026-11-28',
-      };
-    });
   }
 })();

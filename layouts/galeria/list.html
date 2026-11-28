@@ -20,9 +20,12 @@
   {{ end }}
 {{ end }}
 
-{{- /* Sem fotos, o servidor local voa com fotos de exemplo; o site publicado mostra o aviso. */ -}}
-{{ if or $fotos hugo.IsServer }}
-<div class="ceu" id="ceu" data-aviao="{{ .Params.aviao | default "linha" }}"{{ if not $fotos }} data-exemplos="1"{{ end }}></div>
+{{- /* A lista das fotos vai para um arquivo que só o servidor lê (functions/galeria): a página não a contém. */ -}}
+{{ $lista := resources.FromString "galeria/fotos.json" ($fotos | jsonify) }}
+{{ $lista.Publish }}
+
+{{- /* O céu quase sempre fica vazio. No servidor local sempre há um avião, para dar para testar. */ -}}
+<div class="ceu" id="ceu" data-aviao="{{ .Params.aviao | default "linha" }}"{{ if hugo.IsServer }} data-local="1"{{ end }}></div>
 
 <dialog class="foto" id="foto">
   {{- /* A folha de papel que se desdobra antes de a foto aparecer. */ -}}
@@ -42,13 +45,7 @@
   </div>
 </dialog>
 
-<script id="fotos" type="application/json">{{ $fotos | jsonify | safeJS }}</script>
 {{ $js := resources.Get "js/galeria.js" | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 
-{{- /* Não existe lista das fotos: elas só aparecem pelos aviões. */ -}}
-<noscript><p class="vazio">Esta página precisa de JavaScript para voar.</p></noscript>
-{{ else }}
-<p class="vazio">As primeiras fotos chegam em breve.</p>
-{{ end }}
 {{ end }}

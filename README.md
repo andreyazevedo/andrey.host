@@ -22,7 +22,7 @@ hugo server
 
 ## Galeria
 
-A página `/galeria/` não lista as fotos: alguns aviões de papel voam pela janela e cada um abre uma foto sorteada.
+A página `/galeria/` quase sempre fica vazia. Raramente (3% das visitas), um avião de papel aparece voando, e clicar nele revela uma foto sorteada.
 
 Para publicar uma foto, crie uma pasta em `content/galeria/`, por exemplo `content/galeria/2026-11-27-caminho/`, com a foto (`foto.jpg`, `.png` ou `.webp`) e um `index.md`:
 
@@ -34,9 +34,10 @@ alt: "Rua arborizada no fim da tarde"
 ---
 ```
 
-- O estilo dos aviões fica em `aviao:` no `content/galeria/_index.md` (dá para testar com `/galeria/?aviao=dobrado`).
-- O arquivo original não é publicado, só uma versão reduzida em WebP.
-- `functions/galeria/[[caminho]].js` roda no Cloudflare e só entrega a foto quando é a própria página que a carrega. Abrir o endereço da foto direto dá 404.
+- A chance de aparecer um avião é a constante `CHANCE` em `functions/galeria/[[caminho]].js`. Essa função roda no Cloudflare: faz o sorteio, guarda a lista das fotos e só entrega cada foto à própria página. Abrir o endereço de uma foto direto dá 404.
+- No `hugo server` não há sorteio: sempre aparece um avião, para dar para testar.
+- O estilo do avião fica em `aviao:` no `content/galeria/_index.md` (dá para testar com `/galeria/?aviao=dobrado`).
+- O arquivo original da foto não é publicado, só uma versão reduzida em WebP.
 
 ## Publicar o site
 
