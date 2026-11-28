@@ -17,16 +17,26 @@
         <span class="meta">{{ .periodo }}</span>
       </div>
       {{ with .resumo }}<p>{{ . }}</p>{{ end }}
+      {{- /* Notas: em telas largas alternam entre a margem direita e a esquerda;
+             nas estreitas ficam abaixo da descrição, na ordem em que foram escritas. */ -}}
       {{ with .notas }}
+      {{ $notas := . }}
       <aside class="notas" aria-label="Notas sobre este cargo">
-        {{ partial "seta-nota.html" }}
-        {{ range . }}
-        {{ $nota := . }}
-        <div class="nota">
-          {{ with .data }}<p class="meta">{{ . }}</p>{{ end }}
-          <p>{{ .texto | markdownify }}</p>
-          {{ with .link }}<p>{{ partial "link-externo.html" (dict "url" . "texto" ($nota.link_texto | default "ver mais")) }}</p>{{ end }}
+        {{ range $lado, $resto := (dict "direita" 0 "esquerda" 1) }}
+        {{ if or (eq $resto 0) (gt (len $notas) 1) }}
+        <div class="lado lado-{{ $lado }}">
+          {{ partial "seta-nota.html" }}
+          {{ range $i, $nota := $notas }}
+          {{ if eq (mod $i 2) $resto }}
+          <div class="nota" style="order: {{ $i }}">
+            {{ with $nota.data }}<p class="meta">{{ . }}</p>{{ end }}
+            <p>{{ $nota.texto | markdownify }}</p>
+            {{ with $nota.link }}<p>{{ partial "link-externo.html" (dict "url" . "texto" ($nota.link_texto | default "ver mais")) }}</p>{{ end }}
+          </div>
+          {{ end }}
+          {{ end }}
         </div>
+        {{ end }}
         {{ end }}
       </aside>
       {{ end }}

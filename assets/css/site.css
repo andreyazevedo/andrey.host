@@ -358,14 +358,17 @@ hr {
 .anteriores summary:hover { color: var(--texto); }
 .anteriores[open] summary { margin-bottom: 1.25rem; }
 
-/* Notas a lápis sobre um cargo. Em telas largas ficam na margem direita, fora da coluna;
-   nas estreitas, logo abaixo da descrição. */
+/* Notas sobre um cargo. Em telas largas ficam nas margens, alternando entre a direita e a
+   esquerda; nas estreitas, logo abaixo da descrição, na ordem em que foram escritas. */
 .notas {
   position: relative;
+  display: flex;
+  flex-direction: column;
   margin: 0.9rem 0 0;
   padding-left: 2.6rem; /* espaço da seta */
   color: color-mix(in srgb, var(--texto) 68%, var(--fundo));
 }
+.lado { display: contents; }
 .cargos .nota { margin: 0 0 0.9rem; }
 .cargos .nota p {
   margin: 0 0 0.25rem;
@@ -384,6 +387,7 @@ hr {
   height: auto;
   overflow: visible;
 }
+.lado-esquerda .seta-nota { display: none; } /* numa coluna só, basta uma seta */
 .seta-nota path {
   fill: none;
   stroke: currentColor;
@@ -392,14 +396,22 @@ hr {
   stroke-linejoin: round;
 }
 @media (min-width: 82rem) {
-  .notas {
+  .notas { position: static; display: block; margin: 0; padding: 0; }
+  .lado {
+    display: block;
     position: absolute;
     top: 0.1rem;
-    left: calc(100% + 1.25rem);
     width: 15.5rem;
-    margin: 0;
   }
+  .lado-direita { left: calc(100% + 1.25rem); padding-left: 2.6rem; }
+  .lado-esquerda { right: calc(100% + 2.5rem); padding-right: 2.6rem; text-align: right; }
   .seta-nota { top: 0.9rem; transform: rotate(18deg); }
+  .lado-esquerda .seta-nota {
+    display: block;
+    left: auto;
+    right: 0.1rem;
+    transform: scaleX(-1) rotate(18deg); /* espelhada: aponta para o cargo, à direita */
+  }
 }
 
 /* Telas estreitas: metadados descem para baixo do texto. */
