@@ -178,7 +178,8 @@
     aberto = a;
     a.botao.style.visibility = 'hidden'; // o avião vira a folha
     dialogo.showModal();
-    if (!semMovimento) desdobrar(a, false);
+    // Numa janela sem tamanho (aba ainda escondida, por exemplo) não há o que animar.
+    if (!semMovimento && dialogo.getBoundingClientRect().width > 20) desdobrar(a, false);
   }
 
   function fechar() {

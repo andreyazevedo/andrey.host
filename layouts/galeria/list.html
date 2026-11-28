@@ -7,7 +7,7 @@
 {{ range .Pages.ByDate.Reverse }}
   {{ $p := . }}
   {{ with .Resources.GetMatch "foto.*" }}
-    {{ $img := .Resize "1360x webp q82" }}
+    {{ $img := .Fit "1600x1600 webp q82" }}
     {{ $fotos = $fotos | append (dict
       "id" $p.File.ContentBaseName
       "src" $img.RelPermalink
