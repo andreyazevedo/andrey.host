@@ -1,3 +1,14 @@
+/* O contador foi desenhado só para o tema claro. */
+:root {
+  color-scheme: light;
+  --fundo: #fff;
+  --texto: #111;
+  --suave: #6e6e73;
+  --linha: #e3e3e3;
+  --link: #0000ee;
+  --visitado: #551a8b;
+}
+
 .contadorContainer {
   display: flex;
   flex-direction: column;

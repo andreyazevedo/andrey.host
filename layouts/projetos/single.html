@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article class="texto">
+  <h1>{{ .Title }}</h1>
+  <p class="meta">
+    {{ .Params.ano }}{{ with .Params.status }} · {{ . }}{{ end }}
+    {{ with .Params.link }} · {{ partial "link-externo.html" (dict "url" . "texto" (replaceRE `^https?://|/$` "" .)) }}{{ end }}
+  </p>
+  <p class="resumo">{{ .Params.resumo }}</p>
+  {{ .Content }}
+</article>
+<p class="voltar"><a href="/#projetos">← Todos os projetos</a></p>
+{{ end }}

@@ -1,0 +1,26 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ with .Params.descricao }}<p>{{ . }}</p>{{ end }}
+
+{{ with .Pages.ByDate.Reverse }}
+<ol class="feed">
+  {{ range . }}
+    {{ $foto := . }}
+    {{ with .Resources.GetMatch "foto.*" }}
+    {{ $img := .Resize "1360x webp q82" }}
+    <li id="{{ $foto.File.ContentBaseName }}">
+      <figure>
+        <img src="{{ $img.RelPermalink }}" width="{{ div $img.Width 2 }}" height="{{ div $img.Height 2 }}" alt="{{ $foto.Params.alt | default $foto.Title }}" loading="lazy">
+        <figcaption>
+          <span>{{ $foto.Title }}</span>
+          <time class="meta" datetime="{{ $foto.Date.Format "2006-01-02" }}">{{ $foto.Date.Format "02.01.2006" }}</time>
+        </figcaption>
+      </figure>
+    </li>
+    {{ end }}
+  {{ end }}
+</ol>
+{{ else }}
+<p class="vazio">As primeiras fotos chegam em breve.</p>
+{{ end }}
+{{ end }}

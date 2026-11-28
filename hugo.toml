@@ -1,6 +1,14 @@
 baseURL = "https://andrey.host/"
 languageCode = "pt-br"
-title = "Bloco de notas"
+defaultContentLanguage = "pt"
+title = "Andrey Azevedo"
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  description = "Generalista de tecnologia, entre tecnologia, produto e negócio."
+  email = "helloworld@andrey.host"
+  github = "https://github.com/andreyazevedo"
+  linkedin = "https://www.linkedin.com/in/azv/"
 
 [permalinks]
   [permalinks.page]

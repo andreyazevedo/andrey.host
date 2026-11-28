@@ -1,16 +1,6 @@
 {{ define "main" }}
-<main>
-  <div class="menu">
-    <h1><a href="/" style="text-decoration:none;color:inherit;">{{ .Site.Title }}</a></h1>
-  </div>
-  {{ range where .Site.RegularPages "Section" "blog" }}
-  <div class="postResume">
-    <h3 class="postTitle">
-      <a style="box-shadow:none" href="{{ .RelPermalink }}">{{ .Title }}</a>
-    </h3>
-    <small class="postDate">{{ .Date.Format "January 02, 2006" }}</small>
-    <p>{{ .Plain | truncate 160 }}</p>
-  </div>
-  {{ end }}
-</main>
+<h1>{{ .Title }}</h1>
+<ul class="linhas">
+  {{ range .Pages.ByDate.Reverse }}{{ partial "linha-post.html" . }}{{ end }}
+</ul>
 {{ end }}
