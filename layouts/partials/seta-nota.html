@@ -1,0 +1,16 @@
+{{- /* Seta a lápis que liga as notas ao cargo. O filtro entorta e granula o traço, como grafite. */ -}}
+<svg class="seta-nota" viewBox="0 0 44 32" aria-hidden="true">
+  <defs>
+    <filter id="lapis-nota" x="-20%" y="-30%" width="140%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="11" result="onda"/>
+      <feDisplacementMap in="SourceGraphic" in2="onda" scale="2" xChannelSelector="R" yChannelSelector="G" result="torto"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="1" seed="5" result="grao"/>
+      <feColorMatrix in="grao" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.45" result="falhas"/>
+      <feComposite in="torto" in2="falhas" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#lapis-nota)">
+    <path d="M41 25C29 28 13 22 6 8"/>
+    <path d="M4.500 17.500 5.500 6.500 14.500 11"/>
+  </g>
+</svg>

@@ -8,17 +8,49 @@
     <strong>{{ .empresa }}</strong>
     <span class="meta">{{ .periodo }}{{ with .local }} · {{ . }}{{ end }}</span>
   </div>
+{{- /* O cargo atual aparece inteiro, com as notas. */ -}}
   <ol class="cargos">
-    {{ range .cargos }}
+    {{ range first 1 .cargos }}
     <li>
       <div class="linha-cargo">
         <strong>{{ .cargo }}</strong>
         <span class="meta">{{ .periodo }}</span>
       </div>
       {{ with .resumo }}<p>{{ . }}</p>{{ end }}
+      {{ with .notas }}
+      <aside class="notas" aria-label="Notas sobre este cargo">
+        {{ partial "seta-nota.html" }}
+        {{ range . }}
+        {{ $nota := . }}
+        <div class="nota">
+          {{ with .data }}<p class="meta">{{ . }}</p>{{ end }}
+          <p>{{ .texto | markdownify }}</p>
+          {{ with .link }}<p>{{ partial "link-externo.html" (dict "url" . "texto" ($nota.link_texto | default "ver mais")) }}</p>{{ end }}
+        </div>
+        {{ end }}
+      </aside>
+      {{ end }}
     </li>
     {{ end }}
   </ol>
+
+  {{- /* Os cargos anteriores ficam recolhidos e abrem todos de uma vez, na mesma lista. */ -}}
+  {{ with after 1 .cargos }}
+  <details class="anteriores">
+    <summary>Cargos anteriores</summary>
+    <ol class="cargos">
+      {{ range . }}
+      <li>
+        <div class="linha-cargo">
+          <strong>{{ .cargo }}</strong>
+          <span class="meta">{{ .periodo }}</span>
+        </div>
+        {{ with .resumo }}<p>{{ . }}</p>{{ end }}
+      </li>
+      {{ end }}
+    </ol>
+  </details>
+  {{ end }}
 </section>
 {{ end }}
 

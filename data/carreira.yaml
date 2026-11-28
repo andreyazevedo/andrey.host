@@ -6,6 +6,13 @@
     - cargo: Gerente de Tecnologia
       periodo: 2024–hoje
       resumo: Desenvolvimento do sistema de Pricing das lojas físicas viabilizando a precificação loja a loja das mais de 1400 unidades espalhadas pelo país, que lida com um volume de milhões de transações por dia, integradas no sistema de PDV das lojas.
+      # Notas na margem do cargo. O texto do cargo não muda; cada item é uma anotação.
+      # `data` e `link` são opcionais.
+      notas:
+        - data: setembro/2026
+          texto: o projeto com IA generativa que desenvolvi para o Portal de Fornecedores da americanas foi reconhecido como top 10 iniciativas de IA pela MIT Technology Review Brasil e pela SAP, no EmTech 2026
+          link: https://lnkd.in/p/dmagZ4x4
+          link_texto: ver no LinkedIn
     - cargo: Coordenador de Tecnologia
       periodo: 2021–2024
       resumo: Migração para a área de backoffice, liderando o desenvolvimento do novo portal de supplychain da companhia, utilizado por seus milhares de fornecedores para o cadastro de materiais, acompanhamento de pedidos de compra, notas fiscais e acordos de VPC.
