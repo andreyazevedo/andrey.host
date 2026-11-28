@@ -46,22 +46,8 @@
 {{ $js := resources.Get "js/galeria.js" | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 
-{{- /* Sem JavaScript, as fotos aparecem como um feed simples. */ -}}
-<noscript>
-  <ol class="feed">
-    {{ range $fotos }}
-    <li id="{{ .id }}">
-      <figure>
-        <img src="{{ .src }}" width="{{ div .w 2 }}" height="{{ div .h 2 }}" alt="{{ .alt }}" loading="lazy">
-        <figcaption>
-          <span>{{ .titulo }}</span>
-          <time class="meta" datetime="{{ .iso }}">{{ .data }}</time>
-        </figcaption>
-      </figure>
-    </li>
-    {{ end }}
-  </ol>
-</noscript>
+{{- /* Não existe lista das fotos: elas só aparecem pelos aviões. */ -}}
+<noscript><p class="vazio">Esta página precisa de JavaScript para voar.</p></noscript>
 {{ else }}
 <p class="vazio">As primeiras fotos chegam em breve.</p>
 {{ end }}

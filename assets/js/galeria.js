@@ -1,4 +1,4 @@
-// Galeria: de 1 a 5 aviões de papel voam pela página. Cada um carrega uma foto.
+// Galeria: alguns aviões de papel voam pela página. Cada um carrega uma foto.
 (() => {
   const ceu = document.getElementById('ceu');
   const dialogo = document.getElementById('foto');
@@ -77,7 +77,8 @@
     ceu.appendChild(rastros);
   }
 
-  const quantos = 1 + Math.floor(Math.random() * 5);
+  // De 2 a 5 aviões. Muito de vez em quando (2% das vezes), um só.
+  const quantos = Math.random() < 0.02 ? 1 : 2 + Math.floor(Math.random() * 4);
   const avioes = [];
 
   for (let i = 0; i < quantos; i++) {
@@ -169,6 +170,7 @@
     img.style.aspectRatio = `${foto.w} / ${foto.h}`;
     img.src = foto.src;
     img.alt = foto.alt || foto.titulo;
+    img.draggable = false;
 
     dialogo.querySelector('figcaption span').textContent = foto.titulo;
     const data = dialogo.querySelector('time');

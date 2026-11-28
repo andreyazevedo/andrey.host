@@ -20,9 +20,11 @@ hugo server
 | Contatos | `hugo.toml`, em `[params]` |
 | Estilos | `assets/css/site.css` |
 
-## Publicar uma foto na galeria
+## Galeria
 
-Crie uma pasta em `content/galeria/`, por exemplo `content/galeria/2026-11-27-caminho/`, com a foto (`foto.jpg`, `.png` ou `.webp`) e um `index.md`:
+A página `/galeria/` não lista as fotos: alguns aviões de papel voam pela janela e cada um abre uma foto sorteada.
+
+Para publicar uma foto, crie uma pasta em `content/galeria/`, por exemplo `content/galeria/2026-11-27-caminho/`, com a foto (`foto.jpg`, `.png` ou `.webp`) e um `index.md`:
 
 ```markdown
 ---
@@ -32,4 +34,16 @@ alt: "Rua arborizada no fim da tarde"
 ---
 ```
 
-O Hugo gera as miniaturas da home e o feed em `/galeria/`.
+- O estilo dos aviões fica em `aviao:` no `content/galeria/_index.md` (dá para testar com `/galeria/?aviao=dobrado`).
+- O arquivo original não é publicado, só uma versão reduzida em WebP.
+- `functions/galeria/[[caminho]].js` roda no Cloudflare e só entrega a foto quando é a própria página que a carrega. Abrir o endereço da foto direto dá 404.
+
+## Publicar o site
+
+O site fica no Cloudflare Pages (projeto `andrey-host`). O push no GitHub não publica sozinho:
+
+```bash
+hugo --gc --minify -d dist && npx wrangler pages deploy dist --project-name andrey-host --branch main
+```
+
+Rode da raiz do repositório, para o Wrangler incluir a pasta `functions/`. Use `dist` e não `public`, que o `hugo server` reescreve com o endereço local.
