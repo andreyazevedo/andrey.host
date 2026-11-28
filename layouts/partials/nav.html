@@ -1,0 +1,13 @@
+{{- /* Navegação entre as seções. Recebe a página atual. */ -}}
+{{- $atual := . -}}
+{{- $secoes := slice (dict "nome" "Projetos" "url" "/projetos/" "secao" "projetos") (dict "nome" "Carreira" "url" "/carreira/" "secao" "carreira") (dict "nome" "Posts" "url" "/posts/" "secao" "blog") (dict "nome" "Galeria" "url" "/galeria/" "secao" "galeria") -}}
+<nav class="secoes" aria-label="Seções">
+  {{- range $i, $s := $secoes -}}
+    {{- if $i }} · {{ end -}}
+    {{- if eq $atual.Section $s.secao -}}
+      <a href="{{ $s.url }}" aria-current="page">{{ $s.nome }}</a>
+    {{- else -}}
+      <a href="{{ $s.url }}">{{ $s.nome }}</a>
+    {{- end -}}
+  {{- end -}}
+</nav>

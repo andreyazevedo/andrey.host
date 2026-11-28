@@ -52,7 +52,8 @@ a {
 a:visited { color: var(--visitado); }
 a:hover { text-decoration-thickness: 2px; }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-.ancoras a:visited, .marca:visited, .voltar a:visited { color: var(--link); }
+.secoes a:visited, .marca:visited, .voltar a:visited { color: var(--link); }
+.secoes a[aria-current] { color: var(--texto); text-decoration: none; font-weight: 600; }
 
 /* Títulos */
 h1 {
@@ -98,15 +99,21 @@ hr {
 }
 
 /* Cabeçalho das páginas internas */
-.topo { margin-bottom: 3rem; }
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 3rem;
+}
 .marca { font-weight: 600; text-decoration: none; }
 .marca:hover { text-decoration: underline; }
 
 /* Home */
 .intro p { max-width: 36em; }
-.ancoras { margin: 1.5rem 0 0.5rem; }
+.intro .secoes { margin: 1.5rem 0 0.5rem; }
 .contatos { margin: 0; }
-section { scroll-margin-top: 2rem; }
 
 /* Listas como tabela: traço pendurado na margem, metadados à direita. */
 .linhas {
@@ -129,29 +136,6 @@ section { scroll-margin-top: 2rem; }
   color: var(--suave);
 }
 .linhas .meta { flex: none; text-align: right; }
-
-.titulo-secao {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
-
-/* Galeria na home */
-.miniaturas {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 6px;
-}
-.miniaturas a, .miniaturas img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-}
-.miniaturas img { object-fit: cover; background: var(--linha); }
 
 .vazio { color: var(--suave); }
 
@@ -199,6 +183,15 @@ section { scroll-margin-top: 2rem; }
 }
 .voltar { margin-top: 3rem; }
 
+/* Carreira */
+.cargos { list-style: none; margin: 2.5rem 0; padding: 0; }
+.cargos li { padding: 1.25rem 0; border-top: 1px solid var(--linha); }
+.cargos li:last-child { border-bottom: 1px solid var(--linha); }
+.linha-cargo { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; }
+.linha-cargo .meta { flex: none; }
+.cargos .empresa { color: var(--suave); margin-bottom: 0.5rem; }
+.cargos p:last-child { margin-bottom: 0; }
+
 /* Rodapé */
 .rodape { margin-top: 4rem; }
 .rodape hr { margin: 0 0 1rem; }
@@ -209,5 +202,4 @@ section { scroll-margin-top: 2rem; }
   .linhas li { flex-direction: column; gap: 0; padding: 0.35rem 0; }
   .linhas li::before { display: none; }
   .linhas .meta { text-align: left; }
-  .miniaturas { grid-template-columns: repeat(3, 1fr); }
 }

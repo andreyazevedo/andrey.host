@@ -1,69 +1,12 @@
 {{ define "main" }}
-{{ $projetos := (where site.RegularPages "Section" "projetos").ByWeight }}
-{{ $posts := (where site.RegularPages "Section" "blog").ByDate.Reverse }}
-{{ $fotos := (where site.RegularPages "Section" "galeria").ByDate.Reverse }}
-
 <section class="intro">
   <h1 class="nome">{{ .Title }}</h1>
   {{ .Content }}
-  <nav class="ancoras" aria-label="Seções">
-    <a href="#projetos">Projetos</a> · <a href="#carreira">Carreira</a> · <a href="#posts">Posts</a> · <a href="#galeria">Galeria</a>
-  </nav>
+  {{ partial "nav.html" . }}
   <p class="contatos">
     <a href="mailto:{{ site.Params.email }}">email</a> ·
     {{ partial "link-externo.html" (dict "url" site.Params.github "texto" "github") }} ·
     {{ partial "link-externo.html" (dict "url" site.Params.linkedin "texto" "linkedin") }}
   </p>
-</section>
-
-<hr>
-<section id="projetos">
-  <h2>Projetos</h2>
-  <ul class="linhas">
-    {{ range $projetos }}{{ partial "linha-projeto.html" . }}{{ end }}
-  </ul>
-</section>
-
-<hr>
-<section id="carreira">
-  <h2>Carreira</h2>
-  <ul class="linhas">
-    {{ range site.Data.carreira }}
-    <li>
-      <span>{{ .cargo }}, {{ .empresa }}</span>
-      <span class="meta">{{ .periodo }}</span>
-    </li>
-    {{ end }}
-  </ul>
-  <p>{{ partial "link-externo.html" (dict "url" site.Params.linkedin "texto" "Currículo completo") }}</p>
-</section>
-
-<hr>
-<section id="posts">
-  <h2>Posts</h2>
-  <ul class="linhas">
-    {{ range $posts }}{{ partial "linha-post.html" . }}{{ end }}
-  </ul>
-</section>
-
-<hr>
-<section id="galeria">
-  <div class="titulo-secao">
-    <h2>Galeria</h2>
-    {{ with $fotos }}<a href="/galeria/">Ver todas</a>{{ end }}
-  </div>
-  {{ with $fotos }}
-  <ul class="miniaturas">
-    {{ range first 6 . }}
-      {{ $foto := . }}
-      {{ with .Resources.GetMatch "foto.*" }}
-      {{ $mini := .Fill "360x360 webp q80" }}
-      <li><a href="/galeria/#{{ $foto.File.ContentBaseName }}" title="{{ $foto.Title }}"><img src="{{ $mini.RelPermalink }}" width="180" height="180" alt="" loading="lazy"></a></li>
-      {{ end }}
-    {{ end }}
-  </ul>
-  {{ else }}
-  <p class="vazio">As primeiras fotos chegam em breve.</p>
-  {{ end }}
 </section>
 {{ end }}
