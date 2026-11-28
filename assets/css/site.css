@@ -173,7 +173,7 @@ hr {
   height: auto;
   background: var(--linha);
 }
-.feed figcaption {
+.feed figcaption, .foto figcaption {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -181,6 +181,149 @@ hr {
   padding: 0.5rem 0;
   border-bottom: 1px solid var(--linha);
 }
+
+/* Galeria: o céu cobre a janela e os aviões de papel voam por ele. */
+.ceu {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.topo { position: relative; z-index: 1; } /* o menu fica por cima dos aviões */
+.aviao {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 10px; /* área de clique maior que o desenho */
+  border: 0;
+  background: none;
+  color: var(--texto);
+  cursor: pointer;
+  pointer-events: auto;
+  will-change: transform;
+}
+.aviao svg {
+  display: block;
+  width: var(--t, 44px);
+  height: auto;
+  overflow: visible;
+}
+.aviao path {
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Com o cursor em cima (ou o foco do teclado), o traço fica na cor dos links. */
+.aviao:hover, .aviao:focus-visible { color: var(--link); }
+.aviao:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* Estilo "linha": desenho de contorno. */
+.aviao-linha .asa-cima { fill: var(--fundo); }
+.aviao-linha .asa-baixo { fill: var(--linha); }
+
+/* Estilo "dobrado": papel branco com dobras sombreadas e sombra leve. */
+.aviao-dobrado svg { filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.18)); }
+.aviao-dobrado path { stroke: #9fb2bd; stroke-width: 0.75; }
+.aviao-dobrado .asa-longe { fill: #e6eef3; }
+.aviao-dobrado .quilha { fill: #b7cbd6; }
+.aviao-dobrado .asa-perto { fill: #fff; }
+.aviao-dobrado:hover path, .aviao-dobrado:focus-visible path { stroke: var(--link); }
+
+/* Estilo "traco": desenho a lápis. O filtro do SVG entorta e granula as linhas. */
+.aviao-traco { color: color-mix(in srgb, var(--texto) 80%, var(--fundo)); }
+.aviao-traco .folha { fill: var(--fundo); stroke: none; }
+.aviao-traco .folha-longe { fill: color-mix(in srgb, var(--texto) 7%, var(--fundo)); }
+.aviao-traco .risco {
+  fill: none;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+.aviao-traco .risco-forte { stroke-width: 1.6; }
+.aviao-traco .risco-leve { stroke-width: 0.9; opacity: 0.55; }
+.aviao-traco .risco-vinco { stroke-width: 0.7; opacity: 0.4; }
+.aviao-traco .risco-hachura { stroke-width: 0.8; opacity: 0.75; }
+
+/* Riscos de vento atrás de cada avião. */
+.rastros {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.rastros polyline {
+  fill: none;
+  stroke: var(--suave);
+  stroke-linecap: butt; /* pontas retas: as fatias se emendam sem marcar */
+  stroke-linejoin: round;
+  /* a espessura e a opacidade de cada fatia vêm do script */
+}
+
+/* A foto abre num <dialog> nativo. */
+.foto {
+  padding: 0;
+  border: 1px solid var(--linha);
+  background: var(--fundo);
+  color: var(--texto);
+  max-width: min(92vw, 46rem);
+}
+.foto::backdrop { background: rgb(0 0 0 / 0.5); }
+.foto-dentro {
+  position: relative; /* fica por cima do papel */
+  padding: 1rem;
+  background: var(--fundo);
+}
+.foto[open]::backdrop { animation: escurecer 0.5s; }
+@keyframes escurecer { from { background: transparent; } }
+
+/* O papel que desdobra: duas metades de uma folha, visíveis só durante a animação. */
+.papel {
+  display: none;
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.2)); /* dá contorno ao papel branco */
+}
+.foto.abrindo {
+  overflow: visible;
+  background: transparent;
+  border-color: transparent;
+  transform-origin: 25% 50%; /* o centro da metade esquerda, de onde o avião sai */
+}
+.foto.abrindo .papel { display: block; }
+.papel-esq, .papel-dir {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+}
+/* As linhas diagonais são os vincos das dobras do avião. */
+.papel-esq {
+  left: 0;
+  background:
+    linear-gradient(to bottom left, transparent calc(50% - 0.5px), rgb(0 0 0 / 0.07) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(to right, #fff, #eef3f6);
+}
+.papel-dir {
+  left: 50%;
+  transform-origin: left center;
+  background:
+    linear-gradient(to bottom right, transparent calc(50% - 0.5px), rgb(0 0 0 / 0.07) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(to right, #e3eaef, #fff);
+}
+.foto figure { margin: 0; }
+.foto img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 70vh;
+  margin: 0 auto;
+  background: var(--linha);
+}
+.foto form { margin-top: 0.75rem; text-align: right; }
 
 /* Textos: posts e projetos */
 .texto h1 { margin-bottom: 0.25rem; }

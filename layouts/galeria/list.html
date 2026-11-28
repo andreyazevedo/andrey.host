@@ -1,25 +1,67 @@
 {{ define "main" }}
-<h1>{{ .Title }}</h1>
-{{ with .Params.descricao }}<p>{{ . }}</p>{{ end }}
+{{- /* A página é só o céu com os aviões: o título fica para leitores de tela e buscadores. */ -}}
+<h1 class="oculto">{{ .Title }}</h1>
 
-{{ with .Pages.ByDate.Reverse }}
-<ol class="feed">
-  {{ range . }}
-    {{ $foto := . }}
-    {{ with .Resources.GetMatch "foto.*" }}
+{{- /* As fotos publicadas, da mais recente para a mais antiga. */ -}}
+{{ $fotos := slice }}
+{{ range .Pages.ByDate.Reverse }}
+  {{ $p := . }}
+  {{ with .Resources.GetMatch "foto.*" }}
     {{ $img := .Resize "1360x webp q82" }}
-    <li id="{{ $foto.File.ContentBaseName }}">
+    {{ $fotos = $fotos | append (dict
+      "id" $p.File.ContentBaseName
+      "src" $img.RelPermalink
+      "w" $img.Width
+      "h" $img.Height
+      "titulo" $p.Title
+      "alt" ($p.Params.alt | default $p.Title)
+      "data" ($p.Date.Format "02.01.2006")
+      "iso" ($p.Date.Format "2006-01-02")) }}
+  {{ end }}
+{{ end }}
+
+{{- /* Sem fotos, o servidor local voa com fotos de exemplo; o site publicado mostra o aviso. */ -}}
+{{ if or $fotos hugo.IsServer }}
+<div class="ceu" id="ceu" data-aviao="{{ .Params.aviao | default "linha" }}"{{ if not $fotos }} data-exemplos="1"{{ end }}></div>
+
+<dialog class="foto" id="foto">
+  {{- /* A folha de papel que se desdobra antes de a foto aparecer. */ -}}
+  <div class="papel" aria-hidden="true">
+    <div class="papel-esq"></div>
+    <div class="papel-dir"></div>
+  </div>
+  <div class="foto-dentro">
+    <figure>
+      <img alt="">
+      <figcaption>
+        <span></span>
+        <time class="meta"></time>
+      </figcaption>
+    </figure>
+    <form method="dialog"><button>Fechar</button></form>
+  </div>
+</dialog>
+
+<script id="fotos" type="application/json">{{ $fotos | jsonify | safeJS }}</script>
+{{ $js := resources.Get "js/galeria.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+
+{{- /* Sem JavaScript, as fotos aparecem como um feed simples. */ -}}
+<noscript>
+  <ol class="feed">
+    {{ range $fotos }}
+    <li id="{{ .id }}">
       <figure>
-        <img src="{{ $img.RelPermalink }}" width="{{ div $img.Width 2 }}" height="{{ div $img.Height 2 }}" alt="{{ $foto.Params.alt | default $foto.Title }}" loading="lazy">
+        <img src="{{ .src }}" width="{{ div .w 2 }}" height="{{ div .h 2 }}" alt="{{ .alt }}" loading="lazy">
         <figcaption>
-          <span>{{ $foto.Title }}</span>
-          <time class="meta" datetime="{{ $foto.Date.Format "2006-01-02" }}">{{ $foto.Date.Format "02.01.2006" }}</time>
+          <span>{{ .titulo }}</span>
+          <time class="meta" datetime="{{ .iso }}">{{ .data }}</time>
         </figcaption>
       </figure>
     </li>
     {{ end }}
-  {{ end }}
-</ol>
+  </ol>
+</noscript>
 {{ else }}
 <p class="vazio">As primeiras fotos chegam em breve.</p>
 {{ end }}
