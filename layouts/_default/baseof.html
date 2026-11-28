@@ -7,19 +7,17 @@
   <meta name="description" content="{{ with .Params.resumo }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/css/site.css">
+  {{ $css := resources.Get "css/site.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
   {{ block "styles" . }}{{ end }}
 </head>
 <body>
-  {{ if not .IsHome }}
   <header class="topo">
-    <a class="marca" href="/">andrey.host</a>
+    <a class="marca" href="/"{{ if .IsHome }} aria-current="page"{{ end }}>andrey.host</a>
     {{ partial "nav.html" . }}
   </header>
-  {{ end }}
   <main>
     {{ block "main" . }}{{ end }}
   </main>
-  {{ partial "rodape.html" . }}
 </body>
 </html>

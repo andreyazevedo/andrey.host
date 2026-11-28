@@ -3,7 +3,7 @@
 {{- $secoes := slice (dict "nome" "Projetos" "url" "/projetos/" "secao" "projetos") (dict "nome" "Carreira" "url" "/carreira/" "secao" "carreira") (dict "nome" "Posts" "url" "/posts/" "secao" "blog") (dict "nome" "Galeria" "url" "/galeria/" "secao" "galeria") -}}
 <nav class="secoes" aria-label="Seções">
   {{- range $i, $s := $secoes -}}
-    {{- if $i }} · {{ end -}}
+    {{- if $i }}<span class="sep" aria-hidden="true">·</span>{{ end -}}
     {{- if eq $atual.Section $s.secao -}}
       <a href="{{ $s.url }}" aria-current="page">{{ $s.nome }}</a>
     {{- else -}}

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Caderno"
 resumo: "App de produtividade para macOS, com wiki e um curador que organiza suas notas."
 ano: "2026"

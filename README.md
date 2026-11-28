@@ -18,7 +18,7 @@ hugo server
 | Posts | `content/blog/<slug>/index.md` (o endereço fica `/<slug>/`) |
 | Galeria | `content/galeria/<data-nome>/` com `foto.jpg` e `index.md` |
 | Contatos | `hugo.toml`, em `[params]` |
-| Estilos | `static/css/site.css` |
+| Estilos | `assets/css/site.css` |
 
 ## Publicar uma foto na galeria
 

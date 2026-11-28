@@ -1,17 +1,17 @@
-# Da mais recente para a mais antiga.
-- cargo: Gerente de Desenvolvimento de Software
-  empresa: americanas
-  periodo: 2024–hoje
-  resumo: Lidero os times de Precificação do Varejo e do Portal do Fornecedor, sistemas críticos para o negócio que processam milhares de transações por dia. Cuido também da redução de custos de nuvem e da modernização da arquitetura.
-- cargo: Coordenador de Engenharia de Software
-  empresa: americanas
-  periodo: 2021–2024
-  resumo: Coordenei o novo Portal do Fornecedor, incluindo a gestão de verbas de publicidade cooperada, a migração do catálogo da Americanas Empresas para React e GraphQL, o time de Conveniência e sua estratégia online-to-offline com as lojas, e o novo portal do marketplace para vendedores.
-- cargo: Desenvolvedor Pleno
-  empresa: americanas
-  periodo: 2019–2021
-  resumo: Desenvolvimento fullstack (React, React Native, Node.js) para o e-commerce. Participei da reescrita do catálogo de produtos em monorepo e das APIs das páginas de produto no app e na web.
-- cargo: Desenvolvedor Júnior
-  empresa: americanas
-  periodo: 2018–2019
-  resumo: Frontend em React dos catálogos de produtos da Americanas, do Submarino e do Shoptime.
+# Empresas da mais recente para a mais antiga; cargos de cada uma também.
+- empresa: americanas s.a.
+  periodo: 2018–hoje
+  local: Rio de Janeiro
+  cargos:
+    - cargo: Gerente de Tecnologia
+      periodo: 2024–hoje
+      resumo: Desenvolvimento do sistema de Pricing das lojas físicas viabilizando a precificação loja a loja das mais de 1400 unidades espalhadas pelo país, que lida com um volume de milhões de transações por dia, integradas no sistema de PDV das lojas.
+    - cargo: Coordenador de Tecnologia
+      periodo: 2021–2024
+      resumo: Migração para a área de backoffice, liderando o desenvolvimento do novo portal de supplychain da companhia, utilizado por seus milhares de fornecedores para o cadastro de materiais, acompanhamento de pedidos de compra, notas fiscais e acordos de VPC.
+    - cargo: Desenvolvedor Pleno
+      periodo: 2019–2021
+      resumo: Desenvolvimento frontend da experiência online to offline da americanas.com, acelerando o plano de integração do e-commerce com as lojas físicas.
+    - cargo: Desenvolvedor Júnior
+      periodo: 2018–2019
+      resumo: Desenvolvimento frontend dos e-commerce da Americanas, Submarino e Shoptime.

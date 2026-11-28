@@ -1,0 +1,4 @@
+{{- /* Links do markdown: os que levam para outro site abrem numa nova aba. */ -}}
+{{- $externo := strings.HasPrefix .Destination "http" -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $externo }} target="_blank" rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /* sem espaço extra depois do link */ -}}

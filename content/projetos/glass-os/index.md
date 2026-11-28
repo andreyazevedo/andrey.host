@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Glass OS"
 resumo: "Interface de IA por voz para o Google Glass: você fala, ele responde em áudio e a tela só complementa."
 ano: "2026"

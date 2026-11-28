@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Lume"
 resumo: "Uma persona de IA animada num Echo Show, conversando com um agente no Mac mini."
 ano: "2026"

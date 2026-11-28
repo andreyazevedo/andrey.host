@@ -1,12 +1,12 @@
 {{ define "main" }}
 <section class="intro">
-  <h1 class="nome">{{ .Title }}</h1>
-  {{ .Content }}
-  {{ partial "nav.html" . }}
+  <h1 class="oculto">{{ .Title }}</h1>
+  <div class="apresentacao">{{ .Content }}</div>
   <p class="contatos">
-    <a href="mailto:{{ site.Params.email }}">email</a> ·
-    {{ partial "link-externo.html" (dict "url" site.Params.github "texto" "github") }} ·
-    {{ partial "link-externo.html" (dict "url" site.Params.linkedin "texto" "linkedin") }}
+    <a href="mailto:{{ site.Params.email }}">email</a><span class="sep" aria-hidden="true">·</span>
+    {{- partial "link-externo.html" (dict "url" site.Params.github "texto" "github") -}}
+    <span class="sep" aria-hidden="true">·</span>
+    {{- partial "link-externo.html" (dict "url" site.Params.linkedin "texto" "linkedin") }}
   </p>
 </section>
 {{ end }}

@@ -1,19 +1,26 @@
 {{ define "main" }}
 <h1>{{ .Title }}</h1>
-{{ with .Params.descricao }}<p>{{ . }}</p>{{ end }}
+<div class="trajetoria">{{ .Content }}</div>
 
-<ol class="cargos">
-  {{ range site.Data.carreira }}
-  <li>
-    <div class="linha-cargo">
-      <strong>{{ .cargo }}</strong>
-      <span class="meta">{{ .periodo }}</span>
-    </div>
-    <p class="empresa">{{ .empresa }}</p>
-    {{ with .resumo }}<p>{{ . }}</p>{{ end }}
-  </li>
-  {{ end }}
-</ol>
+{{ range site.Data.carreira }}
+<section class="empresa">
+  <div class="linha-empresa">
+    <strong>{{ .empresa }}</strong>
+    <span class="meta">{{ .periodo }}{{ with .local }} · {{ . }}{{ end }}</span>
+  </div>
+  <ol class="cargos">
+    {{ range .cargos }}
+    <li>
+      <div class="linha-cargo">
+        <strong>{{ .cargo }}</strong>
+        <span class="meta">{{ .periodo }}</span>
+      </div>
+      {{ with .resumo }}<p>{{ . }}</p>{{ end }}
+    </li>
+    {{ end }}
+  </ol>
+</section>
+{{ end }}
 
 <p>{{ partial "link-externo.html" (dict "url" site.Params.linkedin "texto" "Perfil completo no LinkedIn") }}</p>
 {{ end }}

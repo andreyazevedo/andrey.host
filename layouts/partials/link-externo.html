@@ -1,2 +1,2 @@
 {{- /* Recebe (dict "url" … "texto" …). Link para outro site, com ↗. */ -}}
-<a class="externo" href="{{ .url }}" rel="noopener">{{ .texto }}<span aria-hidden="true"> ↗</span></a>
+<a class="externo" href="{{ .url }}" target="_blank" rel="noopener">{{ .texto }}<span aria-hidden="true"> ↗</span></a>{{- /* sem quebra de linha no fim */ -}}
