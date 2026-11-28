@@ -11,15 +11,19 @@
     const sorte = await fetch('/galeria/sorte', { cache: 'no-store' });
     if (sorte.status === 200) {
       foto = await sorte.json();
-    } else if (ceu.dataset.local) {
+    } else if (ceu.dataset.local && !new URLSearchParams(location.search).has('vazio')) {
       // No servidor local (hugo server) não existe sorteio: sempre há um avião, para dar para testar.
+      // Para ver a página vazia, abra /galeria/?vazio.
       const todas = await (await fetch('/galeria/fotos.json')).json();
       foto = todas[Math.floor(Math.random() * todas.length)];
     }
   } catch {
     foto = null;
   }
-  if (!foto) return; // sem sorte desta vez: a página fica vazia
+  if (!foto) {
+    ventania(ceu); // sem sorte desta vez: só o vento passa pela página
+    return;
+  }
   const fotos = [foto];
 
   // Os estilos de avião. O padrão vem de `aviao:` em content/galeria/_index.md;
@@ -478,5 +482,57 @@
       '</g>' +
       '</svg>'
     );
+  }
+
+  // A página vazia: de tempos em tempos, uma rajada de vento passa em algum ponto da janela.
+  // Cada rajada são dois ou três riscos finos e ondulados, como o rastro dos aviões.
+  function ventania(ceu) {
+    const sorteio = (min, max) => min + Math.random() * (max - min);
+    const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SVG = 'http://www.w3.org/2000/svg';
+    const tela = document.createElementNS(SVG, 'svg');
+    tela.setAttribute('class', 'rastros brisa');
+    tela.setAttribute('aria-hidden', 'true');
+    ceu.appendChild(tela);
+
+    function rajada() {
+      const lado = Math.random() < 0.5 ? 1 : -1; // para onde o vento sopra
+      const x = sorteio(innerWidth * 0.05, innerWidth * 0.75);
+      const y = sorteio(Math.min(140, innerHeight * 0.3), innerHeight * 0.9);
+      const riscos = Math.round(sorteio(2, 3));
+      const grupo = document.createElementNS(SVG, 'g');
+
+      for (let k = 0; k < riscos; k++) {
+        const largura = sorteio(140, 300) * lado;
+        const inicio = lado === 1 ? x : x + 300;
+        const x0 = inicio + sorteio(-30, 30) * lado;
+        const y0 = y + k * sorteio(9, 15);
+        const onda = sorteio(6, 16) * (Math.random() < 0.5 ? 1 : -1);
+        const risco = document.createElementNS(SVG, 'path');
+        // Uma curva em S, bem suave.
+        risco.setAttribute(
+          'd',
+          `M${x0.toFixed(1)} ${y0.toFixed(1)}c${(largura * 0.3).toFixed(1)} ${(-onda).toFixed(1)} ` +
+            `${(largura * 0.6).toFixed(1)} ${onda.toFixed(1)} ${largura.toFixed(1)} ${sorteio(-8, 8).toFixed(1)}`
+        );
+        risco.setAttribute('pathLength', '1');
+        risco.style.setProperty('--d', `${sorteio(2.4, 3.8).toFixed(2)}s`);
+        risco.style.setProperty('--a', `${(k * sorteio(0.1, 0.35)).toFixed(2)}s`);
+        grupo.appendChild(risco);
+      }
+
+      tela.appendChild(grupo);
+      if (!parado) setTimeout(() => grupo.remove(), 5000);
+    }
+
+    if (parado) {
+      // Sem animação: três rajadas paradas, bem leves.
+      for (let i = 0; i < 3; i++) rajada();
+      return;
+    }
+    (function proxima() {
+      if (!document.hidden) rajada();
+      setTimeout(proxima, sorteio(900, 2600));
+    })();
   }
 })();
