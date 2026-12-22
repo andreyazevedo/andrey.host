@@ -1,7 +1,11 @@
 {{ define "main" }}
+{{ if .Title }}
 <article class="texto">
   <h1>{{ .Title }}</h1>
   <p class="meta">{{ partial "data-curta.html" .Date }}</p>
   {{ .Content }}
 </article>
+{{ else }}
+{{ partial "nota.html" . }}
+{{ end }}
 {{ end }}

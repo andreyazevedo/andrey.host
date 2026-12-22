@@ -52,7 +52,7 @@ a {
 a:visited { color: var(--visitado); }
 a:hover { text-decoration-thickness: 2px; }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-.secoes a:visited, .marca:visited, .voltar a:visited { color: var(--link); }
+.secoes a:visited, .voltar a:visited { color: var(--link); }
 .secoes .sep, .contatos .sep { margin: 0 0.6em; color: var(--suave); }
 .secoes a[aria-current] { color: var(--texto); text-decoration: none; font-weight: 600; }
 
@@ -62,17 +62,6 @@ h1 {
   line-height: 1.25;
   letter-spacing: -0.015em;
   margin: 0 0 0.75rem;
-}
-
-/* A assinatura: um quadrado no azul do link. */
-.marca::before {
-  content: "";
-  display: inline-block;
-  width: 0.55em;
-  height: 0.55em;
-  margin-right: 0.45em;
-  background: var(--link);
-  vertical-align: 0.05em;
 }
 
 h2 {
@@ -99,19 +88,9 @@ hr {
   color: var(--suave);
 }
 
-/* Cabeçalho das páginas internas */
-.topo {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.5rem 1.5rem;
-  margin-bottom: 3rem;
-}
-.marca { font-weight: 600; text-decoration: none; }
-.marca:hover { text-decoration: underline; }
-.marca[aria-current] { color: var(--texto); }
-.marca[aria-current]:hover { text-decoration: none; }
+/* Cabeçalho */
+.topo { margin-bottom: 3rem; }
+.secoes { display: flex; flex-wrap: wrap; }
 
 /* Home */
 .oculto {
@@ -156,6 +135,33 @@ hr {
   color: var(--suave);
 }
 .linhas .meta { flex: none; text-align: right; }
+
+/* Posts com título: a data fica embaixo, como nas notas. */
+.linhas .item-post {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: 0.35rem 0;
+}
+.item-post .meta { text-align: left; }
+.linhas .item-post::before, .linhas .item-nota::before { display: none; } /* sem o traço das outras listas */
+
+/* Notas: posts sem título, cada uma num balão, com a data embaixo. */
+.nota-curta .texto {
+  width: fit-content;
+  max-width: 92%;
+  margin-bottom: 0.3rem;
+  padding: 0.7rem 1rem;
+  background: color-mix(in srgb, var(--texto) 6%, var(--fundo));
+  border-radius: 18px 18px 18px 4px; /* o canto reto é a ponta do balão */
+  overflow-wrap: anywhere;
+}
+.nota-curta .texto > :first-child { margin-top: 0; }
+.nota-curta .texto > :last-child { margin-bottom: 0; }
+.nota-curta > .meta { padding-left: 0.25rem; text-decoration: none; }
+.nota-curta > .meta, .nota-curta > .meta:visited { color: var(--suave); }
+.nota-curta > .meta:hover { text-decoration: underline; }
+.linhas .item-nota { display: block; padding: 0; margin: 1.1rem 0; }
 
 .vazio { color: var(--suave); }
 
@@ -437,6 +443,7 @@ hr {
 /* Telas estreitas: metadados descem para baixo do texto. */
 @media (max-width: 560px) {
   body { font-size: 16px; }
+  .secoes .sep { margin: 0 0.35em; } /* os cinco itens cabem numa linha */
   .linhas li { flex-direction: column; gap: 0; padding: 0.35rem 0; }
   .linhas li::before { display: none; }
   .linhas .meta { text-align: left; }
