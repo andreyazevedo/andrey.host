@@ -167,19 +167,22 @@ hr {
 .item-post .meta { text-align: left; }
 .linhas .item-post::before, .linhas .item-nota::before { display: none; } /* sem o traço das outras listas */
 
-/* Notas: posts sem título, cada uma num cartão, como um tweet. */
-.nota-curta {
-  padding: 1rem 1.15rem 0.8rem;
-  border: 1px solid var(--linha);
-  border-radius: 12px;
+/* Notas: posts sem título, cada uma num balão, com a data embaixo. */
+.nota-curta .texto {
+  width: fit-content;
+  max-width: 92%;
+  margin-bottom: 0.3rem;
+  padding: 0.7rem 1rem;
+  background: color-mix(in srgb, var(--texto) 6%, var(--fundo));
+  border-radius: 18px 18px 18px 4px; /* o canto reto é a ponta do balão */
+  overflow-wrap: anywhere;
 }
-.nota-curta .texto { margin-bottom: 0.6rem; overflow-wrap: break-word; }
 .nota-curta .texto > :first-child { margin-top: 0; }
 .nota-curta .texto > :last-child { margin-bottom: 0; }
-.nota-curta > .meta { text-decoration: none; }
+.nota-curta > .meta { padding-left: 0.25rem; text-decoration: none; }
 .nota-curta > .meta, .nota-curta > .meta:visited { color: var(--suave); }
 .nota-curta > .meta:hover { text-decoration: underline; }
-.linhas .item-nota { display: block; padding: 0; margin: 0.9rem 0; }
+.linhas .item-nota { display: block; padding: 0; margin: 1.1rem 0; }
 
 .vazio { color: var(--suave); }
 
