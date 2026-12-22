@@ -16,9 +16,20 @@ hugo server
 | Projetos | `content/projetos/<nome>/index.md` (`resumo`, `ano`, `status`, `link`, `weight` para a ordem) |
 | Carreira | `data/carreira.yaml` |
 | Posts | `content/blog/<slug>/index.md` (o endereço fica `/<slug>/`) |
+| Notas (posts sem título) | `content/blog/<data-hora>.md` (o endereço fica `/<data-hora>/`) |
 | Galeria | `content/galeria/<data-nome>/` com `foto.jpg` e `index.md` |
 | Contatos | `hugo.toml`, em `[params]` |
 | Estilos | `assets/css/site.css` |
+
+## Notas
+
+Um post sem `title` vira uma nota, tipo um tweet: o texto aparece inteiro na lista de Posts, junto com os outros, e a data é o link para a página dela. Para criar uma:
+
+```bash
+hugo new content -k nota "blog/$(date +%Y-%m-%d-%H%M).md"
+```
+
+Depois é só escrever o texto abaixo do cabeçalho, em Markdown.
 
 ## Galeria
 

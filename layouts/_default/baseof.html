@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ with .Params.resumo }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ partial "titulo.html" . }} · {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Params.resumo }}{{ . }}{{ else }}{{ if .Title }}{{ site.Params.description }}{{ else }}{{ .Plain | htmlUnescape | strings.TrimSpace | truncate 160 }}{{ end }}{{ end }}">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="/favicon.ico">
   {{ $css := resources.Get "css/site.css" | minify | fingerprint }}

@@ -157,6 +157,13 @@ hr {
 }
 .linhas .meta { flex: none; text-align: right; }
 
+/* Notas: posts sem título, com o texto inteiro na lista. */
+.linhas .nota-curta { padding: 0.6rem 0; }
+.nota-curta .texto { flex: 1; min-width: 0; overflow-wrap: break-word; }
+.nota-curta .texto > :first-child { margin-top: 0; }
+.nota-curta .texto > :last-child { margin-bottom: 0; }
+.nota-curta a.meta, .nota-curta a.meta:visited { color: var(--suave); }
+
 .vazio { color: var(--suave); }
 
 /* Legenda da foto da galeria: título à esquerda, data à direita. */

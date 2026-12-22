@@ -12,7 +12,7 @@ disableKinds = ["taxonomy", "term"]
 
 [permalinks]
   [permalinks.page]
-    blog = "/:slug/"
+    blog = "/:slugorcontentbasename/"
 
 [markup]
   [markup.goldmark]
