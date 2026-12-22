@@ -157,6 +157,15 @@ hr {
 }
 .linhas .meta { flex: none; text-align: right; }
 
+/* Posts com título: a data fica embaixo, como nas notas. */
+.linhas .item-post {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: 0.35rem 0;
+}
+.item-post .meta { text-align: left; }
+
 /* Notas: posts sem título, cada uma num cartão, como um tweet. */
 .nota-curta {
   padding: 1rem 1.15rem 0.8rem;

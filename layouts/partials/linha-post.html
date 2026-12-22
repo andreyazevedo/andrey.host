@@ -1,6 +1,6 @@
 {{- /* Um post na lista. Sem título é uma nota, que aparece inteira. */ -}}
 {{ if .Title -}}
-<li>
+<li class="item-post">
   <span><a href="{{ .RelPermalink }}">{{ .Title }}</a></span>
   <span class="meta">{{ partial "mes-ano.html" .Date }}</span>
 </li>
