@@ -157,12 +157,20 @@ hr {
 }
 .linhas .meta { flex: none; text-align: right; }
 
-/* Notas: posts sem título, com o texto inteiro na lista. */
-.linhas .nota-curta { padding: 0.6rem 0; }
-.nota-curta .texto { flex: 1; min-width: 0; overflow-wrap: break-word; }
+/* Notas: posts sem título, cada uma num cartão, como um tweet. */
+.nota-curta {
+  padding: 1rem 1.15rem 0.8rem;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+}
+.nota-curta .texto { margin-bottom: 0.6rem; overflow-wrap: break-word; }
 .nota-curta .texto > :first-child { margin-top: 0; }
 .nota-curta .texto > :last-child { margin-bottom: 0; }
-.nota-curta a.meta, .nota-curta a.meta:visited { color: var(--suave); }
+.nota-curta > .meta { text-decoration: none; }
+.nota-curta > .meta, .nota-curta > .meta:visited { color: var(--suave); }
+.nota-curta > .meta:hover { text-decoration: underline; }
+.linhas .item-nota { display: block; padding: 0; margin: 0.9rem 0; }
+.linhas .item-nota::before { display: none; }
 
 .vazio { color: var(--suave); }
 

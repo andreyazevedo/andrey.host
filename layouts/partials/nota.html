@@ -1,0 +1,5 @@
+{{- /* Uma nota (post sem título) em formato de tweet: cartão com o texto e, embaixo, data e hora. */ -}}
+<article class="nota-curta">
+  <div class="texto">{{ .Content }}</div>
+  <a class="meta" href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ partial "data-curta.html" .Date }}{{ if ne (.Date.Format "15:04") "00:00" }} · {{ .Date.Format "15:04" }}{{ end }}</time></a>
+</article>

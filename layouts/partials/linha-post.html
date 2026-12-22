@@ -1,12 +1,9 @@
-{{- /* Um post na lista. Sem título é uma nota: o texto aparece inteiro e a data leva à página dela. */ -}}
+{{- /* Um post na lista. Sem título é uma nota, que aparece inteira. */ -}}
 {{ if .Title -}}
 <li>
   <span><a href="{{ .RelPermalink }}">{{ .Title }}</a></span>
   <span class="meta">{{ partial "mes-ano.html" .Date }}</span>
 </li>
 {{- else -}}
-<li class="nota-curta">
-  <div class="texto">{{ .Content }}</div>
-  <a class="meta" href="{{ .RelPermalink }}">{{ partial "mes-ano.html" .Date }}</a>
-</li>
+<li class="item-nota">{{ partial "nota.html" . }}</li>
 {{- end }}

@@ -23,7 +23,7 @@ hugo server
 
 ## Notas
 
-Um post sem `title` vira uma nota, tipo um tweet: o texto aparece inteiro na lista de Posts, junto com os outros, e a data é o link para a página dela. Para criar uma:
+Um post sem `title` vira uma nota, tipo um tweet: aparece inteira na lista de Posts, num cartão com data e hora, e a data é o link para a página dela. Para criar uma:
 
 ```bash
 hugo new content -k nota "blog/$(date +%Y-%m-%d-%H%M).md"
