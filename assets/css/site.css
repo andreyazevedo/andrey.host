@@ -165,17 +165,23 @@ hr {
 
 .vazio { color: var(--suave); }
 
-/* Projetos com imagem de capa: a imagem em cima, o texto embaixo, sem o traço. */
+/* Projetos: texto à esquerda, capa à direita. Sem capa, o texto ocupa a linha toda. */
 .capa {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 8px;
 }
-.linhas .com-capa { flex-wrap: wrap; row-gap: 0.75rem; margin-bottom: 2.5rem; }
-.linhas .com-capa::before { content: none; }
-.com-capa .link-capa { flex: 0 0 100%; }
-.com-capa > span:not(.meta) { flex: 1; }
+.projetos { list-style: none; margin: 0; padding: 0; }
+.projetos li { padding: 1.5rem 0; border-top: 1px solid var(--linha); }
+.projetos .com-capa {
+  display: grid;
+  grid-template-columns: 1fr 250px;
+  gap: 1.75rem;
+  align-items: center;
+}
+.projetos .nome { font-weight: 700; }
+.projetos p { margin: 0.15rem 0 0; }
 
 /* Textos: posts e projetos */
 .texto h1 { margin-bottom: 0.25rem; }
@@ -285,4 +291,6 @@ hr {
   .linhas li { flex-direction: column; gap: 0; padding: 0.35rem 0; }
   .linhas li::before { display: none; }
   .linhas .meta { text-align: left; }
+  .projetos .com-capa { grid-template-columns: 1fr; gap: 0.9rem; }
+  .projetos .com-capa > a { order: -1; }
 }
