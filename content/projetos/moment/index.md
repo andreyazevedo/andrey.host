@@ -5,7 +5,7 @@ ano: "2026"
 status: "em beta no iOS"
 link: "https://mmt.club"
 weight: 1
-capaAlt: "Três telas do Moment: o exercício de respiração quadrada, uma sessão em andamento e os dias de ofensiva."
+capaAlt: "Logo do Moment e três telas do app: o exercício de respiração quadrada, uma sessão em andamento e os dias de ofensiva."
 ---
 
 A ideia não é minha. É do [João Sena](https://joaosena.com), designer e meu amigo. Ele imaginou um app de respiração que ajudasse a criar o hábito, e eu cuido da tecnologia.

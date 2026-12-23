@@ -1,5 +1,5 @@
 {{- /* A imagem capa.* da pasta do projeto, se houver. */ -}}
 {{ with .Resources.GetMatch "capa.*" }}
-{{ $img := .Fit "1400x1400 webp q82" }}
+{{ $img := .Fit "1400x1400 webp q90" }}
 <img class="capa" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $.Params.capaAlt }}">
 {{ end }}
