@@ -165,6 +165,18 @@ hr {
 
 .vazio { color: var(--suave); }
 
+/* Projetos com imagem de capa: a imagem em cima, o texto embaixo, sem o traço. */
+.capa {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.linhas .com-capa { flex-wrap: wrap; row-gap: 0.75rem; margin-bottom: 2.5rem; }
+.linhas .com-capa::before { content: none; }
+.com-capa .link-capa { flex: 0 0 100%; }
+.com-capa > span:not(.meta) { flex: 1; }
+
 /* Textos: posts e projetos */
 .texto h1 { margin-bottom: 0.25rem; }
 .texto > .meta { margin-bottom: 2rem; }

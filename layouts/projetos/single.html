@@ -6,6 +6,7 @@
     {{ with .Params.link }} · {{ partial "link-externo.html" (dict "url" . "texto" (replaceRE `^https?://|/$` "" .)) }}{{ end }}
   </p>
   <p class="resumo">{{ .Params.resumo }}</p>
+  {{ partial "capa-projeto.html" . }}
   {{ .Content }}
 </article>
 <p class="voltar"><a href="/projetos/">← Todos os projetos</a></p>

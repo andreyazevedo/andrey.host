@@ -13,7 +13,7 @@ hugo server
 | O quê | Onde |
 |---|---|
 | Apresentação da home | `content/_index.md` |
-| Projetos | `content/projetos/<nome>/index.md` (`resumo`, `ano`, `status`, `link`, `weight` para a ordem) |
+| Projetos | `content/projetos/<nome>/index.md` (`resumo`, `ano`, `status`, `link`, `weight` para a ordem; `capa.jpg` na pasta e `capaAlt` para a imagem) |
 | Carreira | `data/carreira.yaml` |
 | Posts | `content/blog/<slug>/index.md` (o endereço fica `/<slug>/`) |
 | Notas (posts sem título) | `content/blog/notas/<número>.md` (o endereço fica `/notas/<número>/`) |

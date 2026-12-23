@@ -5,11 +5,12 @@ ano: "2026"
 status: "em beta no iOS"
 link: "https://mmt.club"
 weight: 1
+capaAlt: "Três telas do Moment: o exercício de respiração quadrada, uma sessão em andamento e os dias de ofensiva."
 ---
 
 A ideia não é minha. É do [João Sena](https://joaosena.com), designer e meu amigo. Ele imaginou um app de respiração que ajudasse a criar o hábito, e eu cuido da tecnologia.
 
-A primeira tentativa foi em 2018, num repositório chamado `prana`. O que travava era a interface: de certa forma o Moment é um jogo, com um design mais complexo que o de um app comum. Oito anos depois, com IA, conseguimos acelerar.
+A primeira tentativa foi em 2018. O que travava era a interface: de certa forma o Moment é um jogo, com um design mais complexo que o de um app comum. Oito anos depois, com IA, conseguimos acelerar.
 
 ## Como a gente trabalha
 

@@ -1,4 +1,6 @@
-<li>
+{{ $capa := .Resources.GetMatch "capa.*" }}
+<li{{ if $capa }} class="com-capa"{{ end }}>
+  {{ with $capa }}<a class="link-capa" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "capa-projeto.html" $ }}</a>{{ end }}
   <span><a href="{{ .RelPermalink }}">{{ .Title }}</a> — {{ .Params.resumo }}</span>
   <span class="meta">{{ .Params.ano }}{{ with .Params.status }} · {{ . }}{{ end }}</span>
 </li>
