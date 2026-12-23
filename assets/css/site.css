@@ -27,6 +27,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scrollbar-gutter: stable; /* a barra de rolagem não empurra a página */
 }
 
 body {
@@ -91,6 +92,15 @@ hr {
 /* Cabeçalho */
 .topo { margin-bottom: 3rem; }
 .secoes { display: flex; flex-wrap: wrap; }
+/* Cada item reserva a largura do negrito, para o menu não se mexer ao trocar de página. */
+.secoes a::after {
+  content: attr(data-nome);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 600;
+}
 
 /* Home */
 .oculto {
@@ -164,6 +174,24 @@ hr {
 .linhas .item-nota { display: block; padding: 0; margin: 1.1rem 0; }
 
 .vazio { color: var(--suave); }
+
+/* Projetos: texto à esquerda, capa à direita. Sem capa, o texto ocupa a linha toda. */
+.capa {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.projetos { list-style: none; margin: 0; padding: 0; }
+.projetos li { padding: 1.5rem 0; border-top: 1px solid var(--linha); }
+.projetos .com-capa {
+  display: grid;
+  grid-template-columns: 1fr 250px;
+  gap: 1.75rem;
+  align-items: center;
+}
+.projetos .nome { font-weight: 700; }
+.projetos p { margin: 0.15rem 0 0; }
 
 /* Textos: posts e projetos */
 .texto h1 { margin-bottom: 0.25rem; }
@@ -270,7 +298,10 @@ hr {
 /* Telas estreitas: metadados descem para baixo do texto. */
 @media (max-width: 560px) {
   body { font-size: 16px; }
+  .secoes .sep { margin: 0 0.45em; } /* o menu cabe numa linha em 360px */
   .linhas li { flex-direction: column; gap: 0; padding: 0.35rem 0; }
   .linhas li::before { display: none; }
   .linhas .meta { text-align: left; }
+  .projetos .com-capa { grid-template-columns: 1fr; gap: 0.9rem; }
+  .projetos .com-capa > a { order: -1; }
 }

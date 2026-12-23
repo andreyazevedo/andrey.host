@@ -5,9 +5,9 @@
   {{- range $i, $s := $secoes -}}
     {{- if $i }}<span class="sep" aria-hidden="true">·</span>{{ end -}}
     {{- if or (and $s.secao (eq $atual.Section $s.secao)) (and (not $s.secao) $atual.IsHome) -}}
-      <a href="{{ $s.url }}" aria-current="page">{{ $s.nome }}</a>
+      <a href="{{ $s.url }}" data-nome="{{ $s.nome }}" aria-current="page">{{ $s.nome }}</a>
     {{- else -}}
-      <a href="{{ $s.url }}">{{ $s.nome }}</a>
+      <a href="{{ $s.url }}" data-nome="{{ $s.nome }}">{{ $s.nome }}</a>
     {{- end -}}
   {{- end -}}
 </nav>

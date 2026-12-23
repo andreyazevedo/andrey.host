@@ -1,7 +1,7 @@
 {{ define "main" }}
 <h1>{{ .Title }}</h1>
 {{ with .Pages.ByWeight }}
-<ul class="linhas">
+<ul class="projetos">
   {{ range . }}{{ partial "linha-projeto.html" . }}{{ end }}
 </ul>
 {{ else }}
