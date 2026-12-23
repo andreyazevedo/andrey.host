@@ -1,6 +1,6 @@
 {{- /* Navegação entre as seções. Recebe a página atual. */ -}}
 {{- $atual := . -}}
-{{- $secoes := slice (dict "nome" "Eu" "url" "/" "secao" "") (dict "nome" "Projetos" "url" "/projetos/" "secao" "projetos") (dict "nome" "Carreira" "url" "/carreira/" "secao" "carreira") (dict "nome" "Notas" "url" "/notas/" "secao" "blog") (dict "nome" "Galeria" "url" "/galeria/" "secao" "galeria") -}}
+{{- $secoes := slice (dict "nome" "Andrey" "url" "/" "secao" "") (dict "nome" "Projetos" "url" "/projetos/" "secao" "projetos") (dict "nome" "Carreira" "url" "/carreira/" "secao" "carreira") (dict "nome" "Notas" "url" "/notas/" "secao" "blog") -}}
 <nav class="secoes" aria-label="Seções">
   {{- range $i, $s := $secoes -}}
     {{- if $i }}<span class="sep" aria-hidden="true">·</span>{{ end -}}
