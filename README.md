@@ -16,20 +16,20 @@ hugo server
 | Projetos | `content/projetos/<nome>/index.md` (`resumo`, `ano`, `status`, `link`, `weight` para a ordem) |
 | Carreira | `data/carreira.yaml` |
 | Posts | `content/blog/<slug>/index.md` (o endereço fica `/<slug>/`) |
-| Notas (posts sem título) | `content/blog/<nome-curto>.md` (o endereço fica `/<nome-curto>/`) |
+| Notas (posts sem título) | `content/blog/notas/<número>.md` (o endereço fica `/notas/<número>/`) |
 | Galeria | `content/galeria/<data-nome>/` com `foto.jpg` e `index.md` |
 | Contatos | `hugo.toml`, em `[params]` |
 | Estilos | `assets/css/site.css` |
 
 ## Notas
 
-Um post sem `title` vira uma nota, tipo um tweet: aparece inteira na lista de Posts, num balão com data e hora embaixo, e a data é o link para a página dela. Para criar uma:
+Um post sem `title` vira uma nota, tipo um tweet: aparece inteira na página Notas, junto com os posts, num balão com data e hora embaixo, e a data é o link para a página dela. Para criar uma:
 
 ```bash
-hugo new content -k nota blog/ia-e-produtividade.md
+hugo new content -k nota "blog/notas/$(( $(ls content/blog/notas | wc -l) + 1 )).md"
 ```
 
-O nome do arquivo vira o endereço da nota, então escolha poucas palavras que digam do que ela trata, sem acentos e com hífens. A data e a hora entram sozinhas no cabeçalho.
+O comando usa o próximo número da sequência e preenche a data, a hora e o endereço no cabeçalho.
 
 Depois é só escrever o texto abaixo do cabeçalho, em Markdown.
 
