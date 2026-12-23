@@ -1,5 +1,5 @@
 ---
-title: "Posts"
-url: "/posts/"
-aliases: ["/blog/"]
+title: "Notas"
+url: "/notas/"
+aliases: ["/posts/", "/blog/"]
 ---
