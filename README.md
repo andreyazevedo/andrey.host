@@ -32,6 +32,18 @@ O comando usa o próximo número da sequência e preenche a data, a hora e o end
 
 Depois é só escrever o texto abaixo do cabeçalho, em Markdown.
 
+Para uma nota com vídeo, use uma pasta (`content/blog/notas/<número>/index.md`) com o vídeo e uma imagem de capa do mesmo tamanho, e escreva no texto:
+
+```
+{{< video src="video.mp4" capa="video.jpg" alt="O que o vídeo mostra" >}}
+```
+
+O Cloudflare Pages aceita até 25 MB por arquivo. Para comprimir:
+
+```bash
+ffmpeg -i original.mp4 -c:v libx264 -preset slow -crf 22 -maxrate 6M -bufsize 12M -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart video.mp4
+```
+
 ## Publicar o site
 
 O site fica no Cloudflare Pages (projeto `andrey-host`). O push no GitHub não publica sozinho:
