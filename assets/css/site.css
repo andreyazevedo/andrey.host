@@ -168,11 +168,13 @@ hr {
 }
 .nota-curta .texto > :first-child { margin-top: 0; }
 .nota-curta .texto > :last-child { margin-bottom: 0; }
-/* Com vídeo, o balão ocupa a coluna toda e o vídeo vai de borda a borda. */
-.nota-curta .texto:has(> .video) { width: auto; max-width: none; overflow: hidden; }
-.nota-curta .texto > .video { margin: 0.9rem -1rem; border-radius: 0; }
-.nota-curta .texto > .video:first-child { margin-top: -0.7rem; }
-.nota-curta .texto > .video:last-child { margin-bottom: -0.7rem; }
+/* Vídeo e imagens vão de borda a borda no balão. Com vídeo, ele ocupa a coluna toda; com imagens, a largura delas. */
+.nota-curta:has(.imagens), article.texto:has(.imagens) { container-type: inline-size; }
+.nota-curta .texto:has(> .midia) { width: auto; max-width: none; overflow: hidden; }
+.nota-curta .texto:has(> .imagens) { width: min-content; max-width: 100%; overflow-wrap: break-word; }
+.nota-curta .texto > .midia { margin: 0.9rem -1rem; border-radius: 0; }
+.nota-curta .texto > .midia:first-child { margin-top: -0.7rem; }
+.nota-curta .texto > .midia:last-child { margin-bottom: -0.7rem; }
 .nota-curta > .meta { padding-left: 0.25rem; text-decoration: none; }
 .nota-curta > .meta, .nota-curta > .meta:visited { color: var(--suave); }
 .nota-curta > .meta:hover { text-decoration: underline; }
@@ -211,6 +213,57 @@ hr {
 }
 .video { position: relative; margin: 1.5rem 0; border-radius: 8px; overflow: hidden; background: #000; }
 .video video { display: block; width: 100%; height: auto; }
+
+/* Imagens. Uma só aparece inteira, com altura limitada. Várias ficam lado a lado com a mesma altura:
+   a mais larga ocupa 88% da coluna, para a seguinte sempre aparecer na borda e mostrar que há mais. */
+.imagens {
+  --altura: min(32rem, 100cqw / var(--larga));
+  position: relative;
+  width: min(100cqw, var(--altura) * var(--soma) + (var(--n) - 1) * 3px);
+  max-width: none;
+  margin: 1.5rem 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.varias { --altura: min(24rem, 88cqw / var(--larga)); }
+.fita {
+  display: flex;
+  gap: 3px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.fita::-webkit-scrollbar { display: none; }
+.fita:focus-visible { outline: 3px solid var(--link); outline-offset: -3px; }
+.texto .fita img {
+  flex: none;
+  width: auto;
+  height: var(--altura);
+  max-width: none;
+  margin: 0;
+  scroll-snap-align: start;
+}
+.seta {
+  position: absolute;
+  top: calc(50% - 1.25rem);
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.6rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+  cursor: pointer;
+}
+.seta svg { display: block; fill: none; stroke: #111; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.seta.antes { left: 0.75rem; }
+.seta.depois { right: 0.75rem; }
+.seta[hidden] { display: none; }
+.seta:focus-visible { outline: 3px solid var(--link); }
+@media (hover: none) { .seta { display: none; } } /* no toque, basta arrastar */
+
+/* Botão de play sobre a capa do vídeo. */
 .tocar {
   position: absolute;
   inset: 0;

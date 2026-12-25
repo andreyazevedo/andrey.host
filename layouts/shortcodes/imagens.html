@@ -1,0 +1,39 @@
+{{- /* Uma ou várias imagens da pasta do texto, uma por linha, com a descrição depois da barra:
+
+         {{< imagens >}}
+         praia.jpg | O mar no fim da tarde
+         barco.jpg | Um barco na areia
+         {{< /imagens >}}
+
+       Uma imagem aparece inteira. Várias viram uma fita que rola para o lado, todas com a mesma altura e sem corte.
+       As contas vão para o CSS: --larga é a proporção da imagem mais larga e --soma, a soma de todas. */ -}}
+{{- $pagina := .Page -}}
+{{- $itens := slice -}}
+{{- $larga := 0.0 -}}
+{{- $soma := 0.0 -}}
+{{- range split (strings.TrimSpace .Inner) "\n" -}}
+  {{- with strings.TrimSpace . -}}
+    {{- $partes := split . "|" -}}
+    {{- $nome := strings.TrimSpace (index $partes 0) -}}
+    {{- $alt := strings.TrimSpace (delimit (after 1 $partes) "|") -}}
+    {{- if not $alt }}{{ errorf "imagens: falta a descrição de %q em %s" $nome $pagina.File.Path }}{{ end -}}
+    {{- with $pagina.Resources.GetMatch $nome -}}
+      {{- /* AutoOrient endireita fotos de celular. O WebP sai sem os dados da câmera (local, aparelho). */ -}}
+      {{- $img := .Filter images.AutoOrient -}}
+      {{- $grande := $img.Fit "1600x1600 webp q82" -}}
+      {{- $pequena := $img.Fit "800x800 webp q80" -}}
+      {{- $razao := div (float $grande.Width) $grande.Height -}}
+      {{- $larga = math.Max $larga $razao -}}
+      {{- $soma = add $soma $razao -}}
+      {{- $itens = $itens | append (dict "grande" $grande "pequena" $pequena "alt" $alt) -}}
+    {{- else -}}
+      {{- errorf "imagens: não achei %q na pasta de %s" $nome $pagina.File.Path -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $n := len $itens -}}
+<div class="midia imagens{{ if gt $n 1 }} varias{{ end }}" style="--larga:{{ printf "%.4f" $larga | safeCSS }};--soma:{{ printf "%.4f" $soma | safeCSS }};--n:{{ $n }}"{{ if gt $n 1 }} role="group" aria-label="{{ $n }} imagens"{{ end }}><div class="fita"{{ if gt $n 1 }} tabindex="0" role="group" aria-label="Fita de imagens: role para o lado"{{ end }}>
+{{- range $i, $e := $itens -}}
+<img src="{{ .grande.RelPermalink }}"{{ if gt .grande.Width .pequena.Width }} srcset="{{ .pequena.RelPermalink }} {{ .pequena.Width }}w, {{ .grande.RelPermalink }} {{ .grande.Width }}w" sizes="(max-width: 720px) 92vw, 672px"{{ end }} width="{{ .grande.Width }}" height="{{ .grande.Height }}" alt="{{ .alt }}"{{ if gt $i 1 }} loading="lazy"{{ end }}>
+{{- end -}}
+</div></div>

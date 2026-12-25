@@ -9,7 +9,7 @@
   <link rel="icon" href="/favicon.ico">
   {{ $css := resources.Get "css/site.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-  {{ $js := resources.Get "js/video.js" | minify | fingerprint }}
+  {{ $js := resources.Get "js/midia.js" | minify | fingerprint }}
   <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
   {{ block "styles" . }}{{ end }}
 </head>
