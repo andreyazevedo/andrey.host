@@ -168,6 +168,11 @@ hr {
 }
 .nota-curta .texto > :first-child { margin-top: 0; }
 .nota-curta .texto > :last-child { margin-bottom: 0; }
+/* Com vídeo, o balão ocupa a coluna toda e o vídeo vai de borda a borda. */
+.nota-curta .texto:has(> .video) { width: auto; max-width: none; overflow: hidden; }
+.nota-curta .texto > .video { margin: 0.9rem -1rem; border-radius: 0; }
+.nota-curta .texto > .video:first-child { margin-top: -0.7rem; }
+.nota-curta .texto > .video:last-child { margin-bottom: -0.7rem; }
 .nota-curta > .meta { padding-left: 0.25rem; text-decoration: none; }
 .nota-curta > .meta, .nota-curta > .meta:visited { color: var(--suave); }
 .nota-curta > .meta:hover { text-decoration: underline; }
@@ -204,7 +209,30 @@ hr {
   height: auto;
   margin: 2rem 0;
 }
-.texto video { display: block; width: 100%; height: auto; margin: 1rem 0; border-radius: 8px; }
+.video { position: relative; margin: 1.5rem 0; border-radius: 8px; overflow: hidden; background: #000; }
+.video video { display: block; width: 100%; height: auto; }
+.tocar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.tocar svg {
+  display: block;
+  width: clamp(3rem, 10vw, 4rem);
+  height: auto;
+  margin: auto;
+  padding: 0.9rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.92);
+  fill: #111;
+  transition: transform 0.15s;
+}
+.tocar:hover svg { transform: scale(1.08); }
+.tocar:focus-visible { outline: 3px solid var(--link); outline-offset: -3px; }
 .texto ol, .texto ul { padding-left: 1.25em; }
 .texto li { margin-bottom: 0.4rem; }
 .texto blockquote {
