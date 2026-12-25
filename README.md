@@ -44,6 +44,17 @@ O Cloudflare Pages aceita até 25 MB por arquivo. Para comprimir:
 ffmpeg -i original.mp4 -c:v libx264 -preset slow -crf 22 -maxrate 6M -bufsize 12M -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart video.mp4
 ```
 
+Para uma nota com imagens, também numa pasta, liste uma por linha, com a descrição depois da barra:
+
+```
+{{< imagens >}}
+praia.jpg | O mar no fim da tarde
+barco.jpg | Um barco na areia
+{{< /imagens >}}
+```
+
+Uma imagem aparece inteira. Várias viram um carrossel que rola para o lado, sem cortar nenhuma. A foto original não é publicada, só versões reduzidas sem os dados da câmera.
+
 ## Publicar o site
 
 O site fica no Cloudflare Pages (projeto `andrey-host`). O push no GitHub não publica sozinho:
