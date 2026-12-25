@@ -32,7 +32,7 @@ O comando usa o próximo número da sequência e preenche a data, a hora e o end
 
 Depois é só escrever o texto abaixo do cabeçalho, em Markdown.
 
-Para uma nota com vídeo, use uma pasta (`content/blog/notas/<número>/index.md`) com o vídeo e uma imagem de capa do mesmo tamanho, e escreva no texto:
+Para uma nota com vídeo, use uma pasta (`content/blog/notas/<número>/index.md`) com o vídeo e uma imagem de capa do mesmo tamanho, e ponha esta linha antes do texto, para o vídeo ficar no topo do balão:
 
 ```
 {{< video src="video.mp4" capa="video.jpg" alt="O que o vídeo mostra" >}}
