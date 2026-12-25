@@ -1,0 +1,4 @@
+{{- /* Vídeo da pasta do texto: {{< video src="video.mp4" capa="video.jpg" alt="…" >}}. O endereço completo faz funcionar também na lista de notas. */ -}}
+{{- $video := .Page.Resources.GetMatch (.Get "src") -}}
+{{- $capa := .Page.Resources.GetMatch (.Get "capa") -}}
+<video controls playsinline preload="metadata" width="{{ $capa.Width }}" height="{{ $capa.Height }}" poster="{{ $capa.RelPermalink }}" aria-label="{{ .Get "alt" }}"><source src="{{ $video.RelPermalink }}" type="video/mp4"></video>
